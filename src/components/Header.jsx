@@ -5,7 +5,7 @@ export default function Header({ cartCount, wishCount }) {
     <>
       <div className="announce">
         <div className="wrap">
-          <span className="hl">Free delivery over 150 BGN</span>
+          <span className="hl">Free delivery over 150€</span>
           <span className="mid">List your used instrument for free</span>
           <span>Help · Track order</span>
         </div>
@@ -27,7 +27,7 @@ export default function Header({ cartCount, wishCount }) {
             <button className="icon-btn" aria-label="Favorites">
               ♡ <span className="count">{wishCount}</span>
             </button>
-            <button className="icon-btn dark" aria-label="Cart">
+            <button className="icon-btn light" aria-label="Cart">
               🛒 <span className="count">{cartCount}</span>
             </button>
           </div>
