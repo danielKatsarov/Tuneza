@@ -3,6 +3,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
 import Icon from '../components/Icon';
+import drums from '../assets/drums.png';
 
 const CATEGORIES = [
   { name: 'Guitars', icon: 'guitar', cls: 'c1' },
@@ -50,21 +51,34 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
+        <svg className="hero-waves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 20 C 350 20, 450 130, 820 120 S 1250 40, 1440 30" />
+          <path d="M0 48 C 350 48, 450 158, 820 148 S 1250 68, 1440 58" />
+          <path d="M0 76 C 350 76, 450 186, 820 176 S 1250 96, 1440 86" />
+          <path d="M0 104 C 350 104, 450 214, 820 204 S 1250 124, 1440 114" />
+          <path d="M0 132 C 350 132, 450 242, 820 232 S 1250 152, 1440 142" />
+        </svg>
+        <span className="tri t1" aria-hidden="true" />
+        <span className="tri t2" aria-hidden="true" />
+        <span className="tri t3" aria-hidden="true" />
+        <span className="tri t4" aria-hidden="true" />
+        <span className="tri t5" aria-hidden="true" />
+
         <div className="wrap">
           <div>
-            <span className="eyebrow">NEW & USED · IN ONE PLACE</span>
+            <span className="eyebrow">NEW & USED  ·  IN ONE PLACE</span>
             <h1 className="display">Play with<br />character.<br /><span>Find your sound.</span></h1>
             <p>New instruments from the shop and verified listings from musicians like you — guitars, keyboards, drums, amps and more.</p>
             <div className="actions">
-              <a href="#shop" className="btn btn-magenta">Shop now</a>
+              <a href="#shop" className="btn btn-clay">Shop now</a>
               <a href="#shop" onClick={() => setTab('used')} className="btn btn-outline">Browse Marketplace</a>
             </div>
           </div>
-          <div className="hero-art" style={{ color: '#FFA033' }}>
-            <Icon name="guitar" size={360} />
+          <div className="hero-art">
+            <img className="hero-img" src={drums} alt="Black drum kit" />
           </div>
         </div>
-      </section>
+    </section>
 
       {/* Benefits */}
       <section className="benefits">
