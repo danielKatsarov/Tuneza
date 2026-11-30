@@ -136,7 +136,7 @@ export default function Home() {
           <div className="promo dark">
             <span className="eyebrow">MARKETPLACE</span>
             <h2>Got an instrument you no longer use?</h2>
-            <p style={{ color: '#E9CFDD' }}>Post a listing with a few photos and manage it from your profile.</p>
+            <p>Post a listing with a few photos and manage it from your profile.</p>
             <a href="#how" className="btn btn-orange">Post a listing</a>
           </div>
           <div className="promo pink">
@@ -153,9 +153,9 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head" style={{ justifyContent: 'center' }}><h2>Sell in three steps</h2></div>
           <div className="steps">
-            <div className="step"><div className="num" style={{ background: '#8F005D', color: '#FFF5F9' }}>1</div><h3>Create a profile</h3><p>Sign up with your email and get access to your personal dashboard.</p></div>
-            <div className="step"><div className="num" style={{ background: '#FA00BB', color: '#0B0007' }}>2</div><h3>Post a listing</h3><p>Add photos, description, condition and price. Edit or delete it anytime.</p></div>
-            <div className="step"><div className="num" style={{ background: '#FFA033', color: '#14000D' }}>3</div><h3>Connect with the buyer</h3><p>Interested buyers contact you directly through the listing.</p></div>
+              <div className="step"><div className="num">1</div><h3>Create a profile</h3><p>Sign up with your email and get access to your personal dashboard.</p></div>
+              <div className="step"><div className="num">2</div><h3>Post a listing</h3><p>Add photos, description, condition and price. Edit or delete it anytime.</p></div>
+              <div className="step"><div className="num">3</div><h3>Connect with the buyer</h3><p>Interested buyers contact you directly through the listing.</p></div>
           </div>
         </div>
       </section>
@@ -165,7 +165,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <b className="display" style={{ fontSize: 18 }}>Stay in tune</b>
-            <div style={{ color: '#E9CFDD', fontSize: 14, marginTop: 4 }}>New products, top listings and offers — straight to your inbox.</div>
+            <div style={{ color: '#E8D9C3', fontSize: 14, marginTop: 4 }}>New products, top listings and offers — straight to your inbox.</div>
           </div>
           <form onSubmit={handleSubscribe}>
             <input type="email" required aria-label="Email address" placeholder="Your email address"

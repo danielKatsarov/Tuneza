@@ -7,6 +7,9 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import Marketplace from './pages/Marketplace';
+import Register from './pages/Register';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
 
 export default function App() {
 const [searchQuery, setSearchQuery] = useState('');
@@ -34,6 +37,26 @@ return (
       path="/marketplace"
       element={<Marketplace searchQuery={searchQuery} />}
     />
+    <Route
+      path="/register"
+      element={<Register />}
+    />
+    <Route
+      path="/cart"
+      element={<Cart />}
+    />
+    <Route
+      path="/checkout"
+      element={<Checkout />}
+    />
+    <Route 
+      path="/cart"
+      element={<Cart />} 
+    />
+    <Route 
+      path="/checkout" 
+      element={<Checkout />}
+     />
   </Routes>
 
   <Footer />
