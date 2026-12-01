@@ -197,6 +197,11 @@ h3 {
   place-items: center;
 }
 
+.lang-btn {
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .icon-btn.dark {
   background: #fff;
   color: var(--ink);

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Icon from '../components/Icon';
 import { useCart } from '../context/CartContext';
 import { money, FREE_SHIPPING_FROM } from '../utils/money';
@@ -11,15 +12,16 @@ const TINTS = [
 ];
 
 export default function Cart() {
+  const { t } = useTranslation();
   const { items, count, subtotal, setQty, removeItem, MAX_QTY } = useCart();
 
   if (items.length === 0) {
     return (
       <section className="wrap section simple-page">
-        <span className="eyebrow eyebrow-dark">КОЛИЧКА</span>
-        <h1>Количката е празна</h1>
-        <p>Добави инструменти от магазина или от Marketplace.</p>
-        <Link to="/shop" className="btn btn-clay">Към магазина</Link>
+        <span className="eyebrow eyebrow-dark">{t('cart.eyebrow')}</span>
+        <h1>{t('cart.emptyTitle')}</h1>
+        <p>{t('cart.emptyText')}</p>
+        <Link to="/shop" className="btn btn-clay">{t('common.toShop')}</Link>
       </section>
     );
   }
@@ -30,78 +32,84 @@ export default function Cart() {
   return (
     <section className="wrap section shop-flow">
       <div className="page-head">
-        <span className="eyebrow eyebrow-dark">КОЛИЧКА</span>
-        <h1 className="display">Твоята количка</h1>
-        <p>{count} {count === 1 ? 'продукт' : 'продукта'}</p>
+        <span className="eyebrow eyebrow-dark">{t('cart.eyebrow')}</span>
+        <h1 className="display">{t('cart.title')}</h1>
+        <p>{t('cart.items', { count })}</p>
       </div>
 
       <div className="cart-grid">
         <div className="cart-list">
-          {items.map((item) => (
-            <article className="cart-item" key={item.id}>
-              <div className="cart-thumb" style={{ background: TINTS[item.tint % TINTS.length] }}>
-                <Icon name={item.kind} size={56} />
-              </div>
+          {items.map((item) => {
+            // Името и категорията се вземат от превода (по id); ако няма превод, остава текстът от количката.
+            const name = t(`products.${item.id}.name`, { defaultValue: item.name });
+            const meta = t(`products.${item.id}.meta`, { defaultValue: item.meta });
 
-              <div className="cart-info">
-                <span className="card-meta">{item.meta}</span>
-                <h3 className="cart-name">{item.name}</h3>
-                <span className="cart-unit">{money(item.price)} / бр.</span>
-                <button type="button" className="link-btn" onClick={() => removeItem(item.id)}>
-                  Премахни
-                </button>
-              </div>
+            return (
+              <article className="cart-item" key={item.id}>
+                <div className="cart-thumb" style={{ background: TINTS[item.tint % TINTS.length] }}>
+                  <Icon name={item.kind} size={56} />
+                </div>
 
-              <div className="cart-buy">
-                <div className="qty" role="group" aria-label={`Количество: ${item.name}`}>
-                  <button
-                    type="button"
-                    aria-label="Намали количеството"
-                    onClick={() => setQty(item.id, item.qty - 1)}
-                    disabled={item.qty <= 1}
-                  >
-                    −
-                  </button>
-                  <output aria-live="polite">{item.qty}</output>
-                  <button
-                    type="button"
-                    aria-label="Увеличи количеството"
-                    onClick={() => setQty(item.id, item.qty + 1)}
-                    disabled={item.qty >= MAX_QTY}
-                  >
-                    +
+                <div className="cart-info">
+                  <span className="card-meta">{meta}</span>
+                  <h3 className="cart-name">{name}</h3>
+                  <span className="cart-unit">{t('cart.perUnit', { price: money(item.price) })}</span>
+                  <button type="button" className="link-btn" onClick={() => removeItem(item.id)}>
+                    {t('cart.remove')}
                   </button>
                 </div>
-                <strong className="cart-line">{money(item.price * item.qty)}</strong>
-              </div>
-            </article>
-          ))}
+
+                <div className="cart-buy">
+                  <div className="qty" role="group" aria-label={t('cart.qtyOf', { name })}>
+                    <button
+                      type="button"
+                      aria-label={t('cart.decrease')}
+                      onClick={() => setQty(item.id, item.qty - 1)}
+                      disabled={item.qty <= 1}
+                    >
+                      −
+                    </button>
+                    <output aria-live="polite">{item.qty}</output>
+                    <button
+                      type="button"
+                      aria-label={t('cart.increase')}
+                      onClick={() => setQty(item.id, item.qty + 1)}
+                      disabled={item.qty >= MAX_QTY}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <strong className="cart-line">{money(item.price * item.qty)}</strong>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <aside className="summary">
-          <h2 className="display">Обобщение</h2>
+          <h2 className="display">{t('cart.summary')}</h2>
 
           <div className="free-ship">
             <p>
               {left === 0
-                ? 'Имаш безплатна доставка.'
-                : `Остават още ${money(left)} до безплатна доставка.`}
+                ? t('cart.freeShipping')
+                : t('cart.freeLeft', { amount: money(left) })}
             </p>
             <div className="bar" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
           </div>
 
           <dl className="sum-rows">
-            <div><dt>Междинна сума</dt><dd>{money(subtotal)}</dd></div>
-            <div><dt>Доставка</dt><dd>{left === 0 ? 'Безплатна' : 'Изчислява се при плащане'}</dd></div>
+            <div><dt>{t('common.subtotal')}</dt><dd>{money(subtotal)}</dd></div>
+            <div><dt>{t('common.shipping')}</dt><dd>{left === 0 ? t('common.free') : t('cart.calcAtCheckout')}</dd></div>
           </dl>
 
           <div className="sum-total">
-            <span>Общо</span>
+            <span>{t('common.total')}</span>
             <strong>{money(subtotal)}</strong>
           </div>
 
-          <Link to="/checkout" className="btn btn-clay">Към плащане</Link>
-          <Link to="/shop" className="sum-link">Продължи пазаруването</Link>
+          <Link to="/checkout" className="btn btn-clay">{t('cart.toCheckout')}</Link>
+          <Link to="/shop" className="sum-link">{t('cart.continue')}</Link>
         </aside>
       </div>
     </section>

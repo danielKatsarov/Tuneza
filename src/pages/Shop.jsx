@@ -1,10 +1,14 @@
+import { useTranslation } from 'react-i18next';
+
 export default function Shop({ searchQuery }) {
+  const { t } = useTranslation();
+
   return (
     <section className="wrap section simple-page">
-      <span className="eyebrow eyebrow-dark">TUNEZA SHOP</span>
-      <h1>Our shop</h1>
-      <p>Find your desired instrument.</p>
-      {searchQuery.trim() && <p>Search: <strong>{searchQuery}</strong></p>}
+      <span className="eyebrow eyebrow-dark">{t('shop.eyebrow')}</span>
+      <h1>{t('shop.title')}</h1>
+      <p>{t('shop.text')}</p>
+      {searchQuery.trim() && <p>{t('shop.search')} <strong>{searchQuery}</strong></p>}
 
     </section>
   );

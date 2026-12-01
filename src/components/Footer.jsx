@@ -1,32 +1,36 @@
+import { useTranslation } from 'react-i18next';
+
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-col">
             <span className="logo">Tuneza</span>
-            <p style={{ color: '#D9BBCB', lineHeight: 1.6, margin: 0 }}>
-              Musical instruments and gear — new from the shop, used from musicians.
+            <p style={{ color: '#D8C7B0', lineHeight: 1.6, margin: 0 }}>
+              {t('footer.tagline')}
             </p>
           </div>
           <div className="footer-col">
-            <h4>SHOP</h4>
-            <a href="#shop">All products</a><a href="#categories">Guitars</a>
-            <a href="#categories">Keyboards</a><a href="#categories">Amplifiers</a>
+            <h4>{t('footer.shop')}</h4>
+            <a href="#shop">{t('footer.allProducts')}</a><a href="#categories">{t('footer.guitars')}</a>
+            <a href="#categories">{t('footer.keyboards')}</a><a href="#categories">{t('footer.amplifiers')}</a>
           </div>
           <div className="footer-col">
-            <h4>MARKETPLACE</h4>
-            <a href="#shop">All listings</a><a href="#how">Post a listing</a>
-            <a href="#how">How it works</a><a href="/profile">My profile</a>
+            <h4>{t('footer.marketplace')}</h4>
+            <a href="#shop">{t('footer.allListings')}</a><a href="#how">{t('footer.postListing')}</a>
+            <a href="#how">{t('footer.how')}</a><a href="/profile">{t('footer.myProfile')}</a>
           </div>
           <div className="footer-col">
-            <h4>HELP</h4>
-            <a href="#">Shipping & payment</a><a href="#">Returns</a>
-            <a href="#">Contact</a><a href="#">Terms of use</a>
+            <h4>{t('footer.help')}</h4>
+            <a href="#">{t('footer.shippingPayment')}</a><a href="#">{t('footer.returns')}</a>
+            <a href="#">{t('footer.contact')}</a><a href="#">{t('footer.terms')}</a>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Tuneza. All rights reserved.</span>
+          <span>{t('footer.copyright')}</span>
         </div>
       </div>
     </footer>

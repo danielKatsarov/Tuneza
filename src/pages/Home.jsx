@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
@@ -6,30 +7,32 @@ import Icon from '../components/Icon';
 import drums from '../assets/drums.png';
 
 const CATEGORIES = [
-  { name: 'Guitars', icon: 'guitar', cls: 'c1' },
-  { name: 'Keyboards', icon: 'keys', cls: 'c2' },
-  { name: 'Drums', icon: 'drum', cls: 'c3' },
-  { name: 'Amplifiers', icon: 'amp', cls: 'c4' },
-  { name: 'Studio', icon: 'mic', cls: 'c5' },
-  { name: 'Accessories', icon: 'headphones', cls: 'c6' },
+  { id: 'guitars', icon: 'guitar', cls: 'c1' },
+  { id: 'keys', icon: 'keys', cls: 'c2' },
+  { id: 'drums', icon: 'drum', cls: 'c3' },
+  { id: 'amps', icon: 'amp', cls: 'c4' },
+  { id: 'studio', icon: 'mic', cls: 'c5' },
+  { id: 'accessories', icon: 'headphones', cls: 'c6' },
 ];
 
 // Demo data — replace with a Supabase query later
+// (текстовете meta / name / badge са в src/locales, под ключ products.<id>)
 const NEW_PRODUCTS = [
-  { id: 'n1', kind: 'guitar', tint: 0, meta: 'GUITARS', name: 'Electric guitar, 22 frets', price: '690 BGN', badge: 'New' },
-  { id: 'n2', kind: 'keys', tint: 1, meta: 'KEYBOARDS', name: 'Digital piano, 88 keys', price: '1,190 BGN', badge: 'New' },
-  { id: 'n3', kind: 'amp', tint: 2, meta: 'AMPLIFIERS', name: 'Guitar combo amp, 30 W', price: '320 BGN', badge: 'Best price' },
-  { id: 'n4', kind: 'drum', tint: 3, meta: 'DRUMS', name: 'Electronic drum kit', price: '980 BGN', badge: 'New' },
+  { id: 'n1', kind: 'guitar', tint: 0, price: '690 BGN' },
+  { id: 'n2', kind: 'keys', tint: 1, price: '1,190 BGN' },
+  { id: 'n3', kind: 'amp', tint: 2, price: '320 BGN' },
+  { id: 'n4', kind: 'drum', tint: 3, price: '980 BGN' },
 ];
 
 const USED_LISTINGS = [
-  { id: 'u1', kind: 'keys', tint: 0, meta: 'PLOVDIV · PRIVATE SELLER', name: 'Synthesizer, 61 keys', price: '420 BGN', badge: 'Good condition' },
-  { id: 'u2', kind: 'guitar', tint: 1, meta: 'SOFIA · PRIVATE SELLER', name: 'Acoustic guitar with gig bag', price: '280 BGN', badge: 'Like new' },
-  { id: 'u3', kind: 'drum', tint: 2, meta: 'VARNA · PRIVATE SELLER', name: 'Acoustic drum kit', price: '750 BGN', badge: 'Good condition' },
-  { id: 'u4', kind: 'amp', tint: 3, meta: 'BURGAS · PRIVATE SELLER', name: 'Tube guitar amplifier', price: '540 BGN', badge: 'Used' },
+  { id: 'u1', kind: 'keys', tint: 0, price: '420 BGN' },
+  { id: 'u2', kind: 'guitar', tint: 1, price: '280 BGN' },
+  { id: 'u3', kind: 'drum', tint: 2, price: '750 BGN' },
+  { id: 'u4', kind: 'amp', tint: 3, price: '540 BGN' },
 ];
 
 export default function Home() {
+  const { t } = useTranslation();
   const [tab, setTab] = useState('new');
   const [wish, setWish] = useState({});
   const [cart, setCart] = useState(0);
@@ -66,16 +69,16 @@ export default function Home() {
 
         <div className="wrap">
           <div>
-            <span className="eyebrow">NEW & USED  ·  IN ONE PLACE</span>
-            <h1 className="display">Play with<br />character.<br /><span>Find your sound.</span></h1>
-            <p>New instruments from the shop and verified listings from musicians like you — guitars, keyboards, drums, amps and more.</p>
+            <span className="eyebrow">{t('hero.eyebrow')}</span>
+            <h1 className="display">{t('hero.line1')}<br />{t('hero.line2')}<br /><span>{t('hero.line3')}</span></h1>
+            <p>{t('hero.text')}</p>
             <div className="actions">
-              <a href="#shop" className="btn btn-clay">Shop now</a>
-              <a href="#shop" onClick={() => setTab('used')} className="btn btn-outline">Browse Marketplace</a>
+              <a href="#shop" className="btn btn-clay">{t('hero.shopNow')}</a>
+              <a href="#shop" onClick={() => setTab('used')} className="btn btn-outline">{t('hero.browseMarketplace')}</a>
             </div>
           </div>
           <div className="hero-art">
-            <img className="hero-img" src={drums} alt="Black drum kit" />
+            <img className="hero-img" src={drums} alt={t('hero.imgAlt')} />
           </div>
         </div>
     </section>
@@ -83,22 +86,22 @@ export default function Home() {
       {/* Benefits */}
       <section className="benefits">
         <div className="wrap">
-          <div className="benefit"><b>Fast delivery</b><span>Free over 150 BGN</span></div>
-          <div className="benefit"><b>Secure payment</b><span>Protected checkout</span></div>
-          <div className="benefit"><b>Easy returns</b><span>For new products</span></div>
-          <div className="benefit"><b>Advice from musicians</b><span>Help choosing gear</span></div>
+          <div className="benefit"><b>{t('benefits.deliveryTitle')}</b><span>{t('benefits.deliveryText')}</span></div>
+          <div className="benefit"><b>{t('benefits.paymentTitle')}</b><span>{t('benefits.paymentText')}</span></div>
+          <div className="benefit"><b>{t('benefits.returnsTitle')}</b><span>{t('benefits.returnsText')}</span></div>
+          <div className="benefit"><b>{t('benefits.adviceTitle')}</b><span>{t('benefits.adviceText')}</span></div>
         </div>
       </section>
 
       {/* Categories */}
       <section className="section" id="categories">
         <div className="wrap">
-          <div className="section-head"><h2>Shop by category</h2><a href="#shop"><b>All categories →</b></a></div>
+          <div className="section-head"><h2>{t('categories.title')}</h2><a href="#shop"><b>{t('categories.all')}</b></a></div>
           <div className="categories">
             {CATEGORIES.map((c) => (
-              <a key={c.name} href="#shop" className={`cat ${c.cls}`}>
+              <a key={c.id} href="#shop" className={`cat ${c.cls}`}>
                 <span className="circle"><Icon name={c.icon} /></span>
-                {c.name}
+                {t(`categories.${c.id}`)}
               </a>
             ))}
           </div>
@@ -109,10 +112,10 @@ export default function Home() {
       <section className="section" id="shop">
         <div className="wrap">
           <div className="section-head">
-            <h2>{isUsed ? 'Fresh listings from musicians' : 'New in the shop'}</h2>
-            <div className="tabs" role="group" aria-label="New or used">
-              <button className={`tab ${!isUsed ? 'active' : ''}`} aria-pressed={!isUsed} onClick={() => setTab('new')}>New instruments</button>
-              <button className={`tab ${isUsed ? 'active' : ''}`} aria-pressed={isUsed} onClick={() => setTab('used')}>Marketplace listings</button>
+            <h2>{isUsed ? t('products.titleUsed') : t('products.titleNew')}</h2>
+            <div className="tabs" role="group" aria-label={t('products.tabsLabel')}>
+              <button className={`tab ${!isUsed ? 'active' : ''}`} aria-pressed={!isUsed} onClick={() => setTab('new')}>{t('products.tabNew')}</button>
+              <button className={`tab ${isUsed ? 'active' : ''}`} aria-pressed={isUsed} onClick={() => setTab('used')}>{t('products.tabUsed')}</button>
             </div>
           </div>
           <div className="products">
@@ -134,16 +137,16 @@ export default function Home() {
       <section style={{ paddingBottom: 64 }}>
         <div className="wrap promos">
           <div className="promo dark">
-            <span className="eyebrow">MARKETPLACE</span>
-            <h2>Got an instrument you no longer use?</h2>
-            <p>Post a listing with a few photos and manage it from your profile.</p>
-            <a href="#how" className="btn btn-orange">Post a listing</a>
+            <span className="eyebrow">{t('promos.marketplace')}</span>
+            <h2>{t('promos.marketplaceTitle')}</h2>
+            <p>{t('promos.marketplaceText')}</p>
+            <a href="#how" className="btn btn-orange">{t('promos.marketplaceBtn')}</a>
           </div>
           <div className="promo pink">
-            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2 }}>ONLINE SHOP</span>
-            <h2>New gear for the stage and the studio.</h2>
-            <p>Compare by brand, price and specs — and order directly.</p>
-            <a href="#shop" className="btn btn-dark">Go to catalog</a>
+            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2 }}>{t('promos.shop')}</span>
+            <h2>{t('promos.shopTitle')}</h2>
+            <p>{t('promos.shopText')}</p>
+            <a href="#shop" className="btn btn-dark">{t('promos.shopBtn')}</a>
           </div>
         </div>
       </section>
@@ -151,11 +154,11 @@ export default function Home() {
       {/* How it works */}
       <section className="section how" id="how">
         <div className="wrap">
-          <div className="section-head" style={{ justifyContent: 'center' }}><h2>Sell in three steps</h2></div>
+          <div className="section-head" style={{ justifyContent: 'center' }}><h2>{t('how.title')}</h2></div>
           <div className="steps">
-              <div className="step"><div className="num">1</div><h3>Create a profile</h3><p>Sign up with your email and get access to your personal dashboard.</p></div>
-              <div className="step"><div className="num">2</div><h3>Post a listing</h3><p>Add photos, description, condition and price. Edit or delete it anytime.</p></div>
-              <div className="step"><div className="num">3</div><h3>Connect with the buyer</h3><p>Interested buyers contact you directly through the listing.</p></div>
+            <div className="step"><div className="num">1</div><h3>{t('how.step1Title')}</h3><p>{t('how.step1Text')}</p></div>
+            <div className="step"><div className="num">2</div><h3>{t('how.step2Title')}</h3><p>{t('how.step2Text')}</p></div>
+            <div className="step"><div className="num">3</div><h3>{t('how.step3Title')}</h3><p>{t('how.step3Text')}</p></div>
           </div>
         </div>
       </section>
@@ -164,13 +167,13 @@ export default function Home() {
       <section className="newsletter">
         <div className="wrap">
           <div>
-            <b className="display" style={{ fontSize: 18 }}>Stay in tune</b>
-            <div style={{ color: '#E8D9C3', fontSize: 14, marginTop: 4 }}>New products, top listings and offers — straight to your inbox.</div>
+            <b className="display" style={{ fontSize: 18 }}>{t('newsletter.title')}</b>
+            <div style={{ color: '#E8D9C3', fontSize: 14, marginTop: 4 }}>{t('newsletter.text')}</div>
           </div>
           <form onSubmit={handleSubscribe}>
-            <input type="email" required aria-label="Email address" placeholder="Your email address"
+            <input type="email" required aria-label={t('newsletter.emailLabel')} placeholder={t('newsletter.emailPlaceholder')}
                    value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button type="submit" className="btn btn-orange">{subscribed ? 'Thank you!' : 'Subscribe'}</button>
+            <button type="submit" className="btn btn-orange">{subscribed ? t('newsletter.thanks') : t('newsletter.subscribe')}</button>
           </form>
         </div>
       </section>
