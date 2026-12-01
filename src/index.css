@@ -1533,7 +1533,7 @@ h3 {
   color: var(--muted);
 }
 /* responsive */
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .cart-grid,
   .checkout-grid {
     grid-template-columns: 1fr;
