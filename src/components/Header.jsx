@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';  
 
-export default function Header({ wishCount, user }) {
+export default function Header({ wishCount }) {      
   const { t, i18n } = useTranslation();
   const isBg = i18n.language === 'bg';
   const { count: cartCount } = useCart();
+  const { user } = useAuth();                       
 
   // Logged in -> profile page. Not logged in -> login page.
-  // The Login page doesn't exist yet, so for now it points to /register.
-  // TODO: change '/register' to '/login' once the Login page is created.
-  const profilePath = user ? '/profile' : '/register';
+  const profilePath = user ? '/profile' : '/login';  
   const profileLabel = user ? t('header.profile') : t('header.login');
 
   return (
@@ -33,7 +33,9 @@ export default function Header({ wishCount, user }) {
 
             <a href="#categories">{t('header.categories')}</a>
             <a href="#how">{t('header.how')}</a>
-            <Link to="/register">{t('header.register')}</Link>
+
+            {!user && <Link to="/register">{t('header.register')}</Link>}   
+
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input className="search" type="search" aria-label={t('header.searchLabel')} placeholder={t('header.searchPlaceholder')} />

@@ -4,7 +4,8 @@
     "subtotal": "Subtotal",
     "shipping": "Delivery",
     "total": "Total",
-    "free": "Free"
+    "free": "Free",
+    "loading": "Loading…"
   },
   "header": {
     "freeDelivery": "Free delivery over 150€",
@@ -156,7 +157,86 @@
     "privacy": "Privacy policy",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "login": "Log in"
+    "login": "Log in",
+    "checkEmailTitle": "Check your email",
+    "checkEmailText": "We sent a confirmation link to {{email}}. Open it to activate your account.",
+    "resend": "Resend email",
+    "resent": "The email was sent again.",
+    "creating": "Creating account…",
+    "sentTitle": "Check your email",
+    "sentText": "We've sent a confirmation link. Open it to activate your account.",
+    "submitting": "Creating account..."
+  },
+    "auth": {
+    "passwordHint": "At least 8 characters, with an uppercase letter, a lowercase letter and a number.",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidCredentials": "Wrong email or password.",
+      "emailNotConfirmed": "Please confirm your email first. Check your inbox.",
+      "rateLimit": "Too many attempts. Please wait a few minutes and try again.",
+      "weakPassword": "This password is too weak. Choose a stronger one.",
+      "samePassword": "The new password must be different from the old one.",
+      "captcha": "The security check failed. Please try again.",
+      "captchaRequired": "Please complete the security check.",
+      "linkExpired": "This link is invalid or has expired.",
+      "nameLength": "Name must be between 2 and 60 characters.",
+      "passwordRules": "Password must be at least 8 characters with an uppercase letter, a lowercase letter and a number.",
+      "passwordMismatch": "The passwords do not match."
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "subtitle": "Welcome back to Tuneza.",
+    "email": "Email",
+    "password": "Password",
+    "forgot": "Forgot your password?",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "noAccount": "Don't have an account?",
+    "register": "Create one",
+    "locked": "Too many wrong attempts. Try again in {{seconds}} s."
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "text": "Enter your email and we will send you a link to choose a new password.",
+    "email": "Email",
+    "submit": "Send link",
+    "sending": "Sending…",
+    "sentTitle": "Check your email",
+    "sentText": "If this email has an account, we sent a link to reset the password. The link works for a limited time.",
+    "back": "Back to log in"
+  },
+  "reset": {
+    "title": "Choose a new password",
+    "text": "Enter a new password for your account.",
+    "newPassword": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Save password",
+    "saving": "Saving…",
+    "successTitle": "Password changed",
+    "successText": "Your password was updated. You are logged in.",
+    "goProfile": "Go to my profile",
+    "invalidTitle": "Invalid or expired link",
+    "invalidText": "Request a new link to reset your password.",
+    "requestNew": "Request a new link"
+  },
+  "profile": {
+    "eyebrow": "MY ACCOUNT",
+    "title": "My profile",
+    "email": "Email",
+    "verified": "Email confirmed",
+    "verifiedYes": "Yes",
+    "verifiedNo": "No",
+    "role": "Role",
+    "role_user": "User",
+    "role_admin": "Administrator",
+    "since": "Member since",
+    "logout": "Log out",
+    "editTitle": "Edit profile",
+    "name": "Full name",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Your profile was saved."
   },
   "cart": {
     "eyebrow": "CART",
