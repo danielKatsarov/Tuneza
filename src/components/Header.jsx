@@ -10,7 +10,7 @@ export default function Header({ wishCount }) {
   const { user } = useAuth();                       
 
   // Logged in -> profile page. Not logged in -> login page.
-  const profilePath = user ? '/profile' : '/login';  
+  const profilePath = user ? '/dashboard' : '/login';  
   const profileLabel = user ? t('header.profile') : t('header.login');
 
   return (

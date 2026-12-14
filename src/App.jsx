@@ -16,6 +16,8 @@ import Profile from './pages/Profile';
 import ProtectedRoute from './components/ProtectedRoute';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import Dashboard from './pages/Dashboard';
+import AdminDashboard from './pages/AdminDashboard';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,6 +66,8 @@ export default function App() {
         <Route path="/cart" element={<Cart />} />
 
         <Route path="/checkout" element={<Checkout />} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
       </Routes>
 
       <Footer />

@@ -1,6 +1,6 @@
 
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import Captcha from '../components/Captcha';
@@ -10,7 +10,7 @@ import { authErrorKey } from '../utils/authErrors';
 
 export default function Register() {
   const { t } = useTranslation();
-  const { signUp, resendConfirmation } = useAuth();
+  const { user, loading, signUp, resendConfirmation } = useAuth();
 
   const [captchaToken, setCaptchaToken] = useState('');
   const captchaRef = useRef(null);
@@ -24,7 +24,8 @@ export default function Register() {
   const [num1] = useState(() => Math.floor(Math.random() * 10) + 1);
   const [num2] = useState(() => Math.floor(Math.random() * 10) + 1);
   const [answer, setAnswer] = useState('');
-
+  // Вече е влязъл -> към таблото
+  if (!loading && user) return <Navigate to="/dashboard" replace />;
   const resetCaptcha = () => {
     setCaptchaToken('');
     captchaRef.current?.reset();
@@ -51,7 +52,7 @@ export default function Register() {
       return setErrorKey('auth.errors.passwordRules');
     }
     if (answer.trim() !== String(num1 + num2)) {
-      return setErrorKey('Грешен отговор на проверката!');
+      return setErrorKey('auth.errors.mathWrong');
     }
     if (CAPTCHA_ENABLED && !captchaToken) {
       return setErrorKey('auth.errors.captchaRequired');

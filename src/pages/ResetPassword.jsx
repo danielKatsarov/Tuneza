@@ -68,7 +68,7 @@ export default function ResetPassword() {
           <div className="auth-form">
             <h1 className="display">{t('reset.successTitle')}</h1>
             <p className="auth-sub">{t('reset.successText')}</p>
-            <Link to="/profile" className="btn btn-clay">{t('reset.goProfile')}</Link>
+            <Link to="/dashboard" className="btn btn-clay">{t('reset.goProfile')}</Link>
           </div>
         ) : (
           <form className="auth-form" onSubmit={handleSubmit}>

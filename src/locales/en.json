@@ -215,7 +215,7 @@
     "saving": "Saving…",
     "successTitle": "Password changed",
     "successText": "Your password was updated. You are logged in.",
-    "goProfile": "Go to my profile",
+    "goProfile": "Go to my dashboard",
     "invalidTitle": "Invalid or expired link",
     "invalidText": "Request a new link to reset your password.",
     "requestNew": "Request a new link"
@@ -305,5 +305,60 @@
     "orderTitle": "Your order",
     "confirm": "Place order",
     "demoNote": "Demo form: payment is not connected yet and the order is not submitted."
+  },
+  "dashboard": {
+    "eyebrow": "MY DASHBOARD",
+    "title": "Hello, {{name}}",
+    "subtitle": "Manage your listings and your account.",
+    "statListings": "My listings",
+    "statRole": "Role",
+    "statEmail": "Email confirmed",
+    "myListings": "My listings",
+    "empty": "You have no listings yet. Add your first one.",
+    "delete": "Delete",
+    "confirmDelete": "Delete this listing?",
+    "newTitle": "New listing",
+    "fieldTitle": "Title",
+    "fieldDescription": "Description",
+    "fieldPrice": "Price (€)",
+    "add": "Publish listing",
+    "adding": "Publishing…",
+    "settings": "Account settings",
+    "errors": {
+      "profile": "Your profile could not be loaded. Please try again later.",
+      "load": "Could not load the data. Please try again.",
+      "title": "The title must be between 3 and 100 characters.",
+      "price": "Enter a valid price.",
+      "save": "The listing could not be saved.",
+      "remove": "The listing could not be deleted."
+    }
+  },
+  "admin": {
+    "eyebrow": "ADMIN PANEL",
+    "title": "Administrator dashboard",
+    "subtitle": "Signed in as {{name}}.",
+    "statUsers": "Users",
+    "statAdmins": "Administrators",
+    "statListings": "Listings",
+    "usersTitle": "Users",
+    "colName": "Name",
+    "colRole": "Role",
+    "colJoined": "Date",
+    "colActions": "Actions",
+    "you": "(you)",
+    "makeAdmin": "Make admin",
+    "makeUser": "Remove admin",
+    "listingsTitle": "Listings",
+    "noListings": "There are no listings.",
+    "colTitle": "Title",
+    "colSeller": "Seller",
+    "colPrice": "Price",
+    "delete": "Delete",
+    "confirmDelete": "Delete this listing?",
+    "errors": {
+      "load": "Some data could not be loaded.",
+      "role": "The role could not be changed.",
+      "remove": "The listing could not be deleted."
+    }
   }
 }

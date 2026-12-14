@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 // <ProtectedRoute role="admin"><Admin /></ProtectedRoute>  (само за администратори)
 export default function ProtectedRoute({ children, role }) {
   const { t } = useTranslation();
-  const { user, profile, loading } = useAuth();
+  const { user, profile, profileLoading, loading } = useAuth();
   const location = useLocation();
 
   // Чакаме да се провери запазената сесия, за да няма мигване към /login
@@ -25,7 +25,7 @@ export default function ProtectedRoute({ children, role }) {
   }
 
   // Изисква се роля, а профилът още се зарежда
-  if (role && !profile) {
+  if (role && profileLoading) {
     return (
       <section className="wrap section simple-page">
         <p>{t('common.loading')}</p>
@@ -33,8 +33,8 @@ export default function ProtectedRoute({ children, role }) {
     );
   }
 
-  // Няма нужната роля -> начало
-  if (role && profile.role !== role) {
+  // Няма нужната роля (или профилът не се е заредил) -> начало
+  if (role && profile?.role !== role) {
     return <Navigate to="/" replace />;
   }
 

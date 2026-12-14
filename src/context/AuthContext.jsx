@@ -9,11 +9,13 @@ const IDLE_LIMIT_MS = 30 * 60 * 1000;
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profileData, setProfileData] = useState(null);
+    const [loadedFor, setLoadedFor] = useState(null); // за кой потребител е приключило зареждането на профила
   const [loading, setLoading] = useState(true); // true, докато проверим запазената сесия
 
   const user = session?.user ?? null;
   // Профилът важи само за текущия потребител (при изход автоматично става null)
   const profile = profileData && profileData.id === user?.id ? profileData : null;
+  const profileLoading = Boolean(user) && loadedFor !== user.id;
 
   // 1) Запазена сесия: supabase-js я пази в localStorage и я подновява сам.
   useEffect(() => {
@@ -42,7 +44,9 @@ export function AuthProvider({ children }) {
       .eq('id', userId)
       .single()
       .then(({ data }) => {
-        if (!cancelled) setProfileData(data ?? null);
+        if (cancelled) return;
+        setProfileData(data ?? null);
+        setLoadedFor(userId);
       });
     return () => {
       cancelled = true;
@@ -73,7 +77,7 @@ export function AuthProvider({ children }) {
         password,
         options: {
           data: { full_name: fullName }, // trigger-ът в базата го записва в profiles
-          emailRedirectTo: `${window.location.origin}/profile`,
+          emailRedirectTo: `${window.location.origin}/dashboard`,
           captchaToken: captchaToken || undefined,
         },
       }),
@@ -98,7 +102,7 @@ export function AuthProvider({ children }) {
         type: 'signup',
         email,
         options: {
-          emailRedirectTo: `${window.location.origin}/profile`,
+          emailRedirectTo: `${window.location.origin}/dashboard`,
           captchaToken: captchaToken || undefined,
         },
       }),

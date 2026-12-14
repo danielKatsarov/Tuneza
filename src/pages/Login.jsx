@@ -43,7 +43,7 @@ export default function Login() {
 
   // Влязъл е -> връщаме го там, където е искал да отиде (или в профила)
   if (!loading && user) {
-    return <Navigate to={location.state?.from?.pathname || '/profile'} replace />;
+    return <Navigate to={location.state?.from?.pathname || '/dashboard'} replace />;
   }
 
   const resetCaptcha = () => {
