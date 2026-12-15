@@ -24,7 +24,11 @@
     "cart": "Cart",
     "profile": "Profile",
     "login": "Log in",
-    "switchLang": "Switch language to Bulgarian"
+    "switchLang": "Switch language to Bulgarian",
+    "menuLabel": "Account menu",
+    "signedInAs": "Signed in as",
+    "dashboard": "Dashboard",
+    "logout": "Log out"
   },
   "footer": {
     "tagline": "Musical instruments and gear — new from the shop, used from musicians.",

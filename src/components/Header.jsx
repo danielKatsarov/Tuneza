@@ -1,17 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';  
+import { useAuth } from '../context/AuthContext';
+import UserMenu from './UserMenu';
 
-export default function Header({ wishCount }) {      
+export default function Header({ wishCount }) {
   const { t, i18n } = useTranslation();
   const isBg = i18n.language === 'bg';
   const { count: cartCount } = useCart();
-  const { user } = useAuth();                       
-
-  // Logged in -> profile page. Not logged in -> login page.
-  const profilePath = user ? '/dashboard' : '/login';  
-  const profileLabel = user ? t('header.profile') : t('header.login');
+  const { user } = useAuth();
 
   return (
     <>
@@ -26,20 +23,21 @@ export default function Header({ wishCount }) {
         <div className="wrap">
           <a href="/" className="logo">Tuneza</a>
           <nav className="nav" aria-label={t('header.mainNav')}>
-            
+
             <Link to="/">{t('header.home')}</Link>
             <Link to="/shop">{t('header.shop')}</Link>
             <Link to="/marketplace">{t('header.marketplace')}</Link>
 
             <a href="#categories">{t('header.categories')}</a>
             <a href="#how">{t('header.how')}</a>
-
-            {!user && <Link to="/register">{t('header.register')}</Link>}   
-
+            {!user && <Link to="/register">{t('header.register')}</Link>}
           </nav>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="header-actions">
             <input className="search" type="search" aria-label={t('header.searchLabel')} placeholder={t('header.searchPlaceholder')} />
-            <button type="button" className="icon-btn lang-btn"aria-label={t('header.switchLang')}
+            <button
+              type="button"
+              className="icon-btn lang-btn"
+              aria-label={t('header.switchLang')}
               onClick={() => i18n.changeLanguage(isBg ? 'en' : 'bg')}
             >
               {isBg ? 'EN' : 'BG'}
@@ -57,12 +55,7 @@ export default function Header({ wishCount }) {
               </svg>
               <span className="count">{cartCount}</span>
             </Link>
-            <Link to={profilePath} className="icon-btn" aria-label={profileLabel}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" />
-              </svg>
-            </Link>
+            <UserMenu />
           </div>
         </div>
       </header>
