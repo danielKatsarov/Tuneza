@@ -27,10 +27,6 @@ export default function ForgotPassword() {
 
     setErrorKey('');
 
-    if (answer.trim() !== String(num1 + num2)) {
-      return setErrorKey('Грешен отговор на проверката!');
-    }
-
     if (CAPTCHA_ENABLED && !captchaToken) return setErrorKey('auth.errors.captchaRequired');
 
     setSubmitting(true);
@@ -65,17 +61,6 @@ export default function ForgotPassword() {
               <span>{t('forgot.email')}</span>
               <input type="email" name="email" autoComplete="email" placeholder={t('register.emailPlaceholder')} required />
             </label>
-
-            <div className="field">
-              <span> {num1} + {num2}?</span>
-              <input
-                type="number"
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                placeholder=""
-                required
-              />
-            </div>
 
             <Captcha ref={captchaRef} onToken={setCaptchaToken} />
 

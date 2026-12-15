@@ -61,10 +61,6 @@ export default function Login() {
     setNeedsConfirm(false);
     setResent(false);
 
-    if (answer.trim() !== String(num1 + num2)) {
-      return setErrorKey('Грешен отговор на проверката!');
-    }
-
     if (CAPTCHA_ENABLED && !captchaToken) return setErrorKey('auth.errors.captchaRequired');
 
     setSubmitting(true);
@@ -120,18 +116,6 @@ export default function Login() {
           </label>
 
           <Link to="/forgot-password" className="auth-forgot">{t('login.forgot')}</Link>
-
-          {/* Математическа проверка */}
-          <div className="field">
-            <span>{num1} + {num2}?</span>
-            <input
-              type="number"
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              placeholder=""
-              required
-            />
-          </div>
 
           <Captcha ref={captchaRef} onToken={setCaptchaToken} />
 
